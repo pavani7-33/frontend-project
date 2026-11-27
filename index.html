@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayEase - Hotel Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h2>StayEase 🏨</h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#hotels">Hotels</a>
+
+        <button onclick="showWishlist()">Wishlist ❤️</button>
+        <button onclick="showMyBookings()">My Bookings</button>
+
+        <button id="authBtn" onclick="openLogin()">
+            Login / Register
+        </button>
+
+        <button id="profileBtn" onclick="openProfile()" hidden>
+            My Profile 👤
+        </button>
+
+        <button id="logoutBtn" onclick="logout()" hidden>
+            Logout
+        </button>
+    </nav>
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <h1>Find Your Perfect Stay</h1>
+
+    <p>Discover beautiful hotels at affordable prices.</p>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search by city..."
+        oninput="applyFilters()"
+    >
+</section>
+
+
+<!-- HOTELS SECTION -->
+<section id="hotels">
+
+    <h2>Popular Hotels</h2>
+
+    <div class="filters">
+
+        <select id="priceFilter" onchange="applyFilters()">
+            <option value="all">All Prices</option>
+            <option value="3000">Below ₹3000</option>
+            <option value="4000">Below ₹4000</option>
+            <option value="5000">Below ₹5000</option>
+            <option value="6000">Below ₹6000</option>
+        </select>
+
+        <select id="sortFilter" onchange="applyFilters()">
+            <option value="default">Sort By</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+        </select>
+
+    </div>
+
+    <div class="hotel-list" id="hotelList"></div>
+
+</section>
+
+
+<!-- LOGIN / REGISTER MODAL -->
+<div id="authModal" class="modal">
+
+    <div class="auth-container">
+
+        <span class="close" onclick="closeLogin()">×</span>
+
+        <div class="auth-left">
+
+            <h1>StayEase 🏨</h1>
+
+            <div class="auth-welcome">
+                <p class="auth-small-title">WELCOME TO STAYEASE</p>
+
+                <h2>Make Your Journey Comfortable</h2>
+
+                <p>
+                    Discover wonderful hotels and enjoy a comfortable
+                    stay with StayEase.
+                </p>
+            </div>
+
+            <div class="auth-decoration">✦</div>
+
+            <h3>Your Journey Begins Here!</h3>
+
+        </div>
+
+
+        <div class="auth-right">
+
+            <div class="auth-icon">🏨</div>
+
+            <h2 id="formTitle">Login</h2>
+
+            <p class="auth-subtitle">
+                Enter your details to continue
+            </p>
+
+            <form id="authForm">
+
+                <label for="name">Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your name"
+                    hidden
+                >
+
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                    minlength="4"
+                >
+
+                <button type="submit" id="submitBtn" class="auth-submit">
+                    Login
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+
+            <p id="switchText" class="auth-switch"></p>
+
+            <p class="auth-footer">
+                © 2026 StayEase. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- WISHLIST MODAL -->
+<div id="wishlistModal" class="modal">
+
+    <div class="modal-content wishlist-content">
+
+        <span class="close" onclick="closeWishlist()">×</span>
+
+        <h2>My Wishlist ❤️</h2>
+
+        <div id="wishlistItems"></div>
+
+        <button onclick="closeWishlist()">
+            Continue Shopping
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- BOOKING MODAL -->
+<div id="bookingModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeBooking()">×</span>
+
+        <h2>Book Your Hotel</h2>
+
+        <h3 id="bookingHotelName"></h3>
+
+        <form id="bookingForm">
+
+            <label for="checkin">Check-in Date</label>
+            <input type="date" id="checkin" required>
+
+            <label for="checkout">Check-out Date</label>
+            <input type="date" id="checkout" required>
+
+            <label for="guests">Number of Guests</label>
+
+            <select id="guests" required>
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+            </select>
+
+            <button type="submit">Confirm Booking</button>
+
+        </form>
+
+        <p id="bookingMessage"></p>
+
+    </div>
+
+</div>
+
+
+<!-- MY BOOKINGS MODAL -->
+<div id="myBookingsModal" class="modal">
+
+    <div class="modal-content bookings-content">
+
+        <span class="close" onclick="closeMyBookings()">×</span>
+
+        <h2>My Bookings</h2>
+
+        <div id="myBookingsList"></div>
+
+    </div>
+
+</div>
+
+
+<!-- HOTEL DETAILS MODAL -->
+<div id="detailsModal" class="modal">
+
+    <div class="modal-content details-content">
+
+        <span class="close" onclick="closeDetails()">×</span>
+
+        <h2 id="detailName"></h2>
+
+        <img id="detailImage" src="" alt="Hotel Image">
+
+        <p id="detailCity"></p>
+
+        <h3 id="detailPrice"></h3>
+
+        <p id="detailDescription"></p>
+
+        <h3>Facilities</h3>
+
+        <ul id="detailFacilities"></ul>
+
+        <button id="detailBookBtn">Book Now</button>
+
+        <hr>
+
+        <h3>Customer Reviews ⭐</h3>
+
+        <div id="reviewsList"></div>
+
+        <form id="reviewForm">
+
+            <label for="reviewRating">Rating</label>
+
+            <select id="reviewRating" required>
+                <option value="5">5 Stars</option>
+                <option value="4">4 Stars</option>
+                <option value="3">3 Stars</option>
+                <option value="2">2 Stars</option>
+                <option value="1">1 Star</option>
+            </select>
+
+            <label for="reviewText">Write Your Review</label>
+
+            <textarea
+                id="reviewText"
+                placeholder="Write your experience..."
+                required
+            ></textarea>
+
+            <button type="submit">Submit Review</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- PROFILE MODAL -->
+<div id="profileModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeProfile()">×</span>
+
+        <h2>My Profile 👤</h2>
+
+        <p><strong>Name:</strong></p>
+        <p id="profileName"></p>
+
+        <p><strong>Email:</strong></p>
+        <p id="profileEmail"></p>
+
+        <button onclick="closeProfile()">Close</button>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 StayEase Hotel Booking Website</p>
+    <p>Find Your Perfect Stay 🏨</p>
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
